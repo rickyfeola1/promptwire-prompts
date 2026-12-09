@@ -1510,9 +1510,153 @@
  {
   "id": 93,
   "prompt": "Analyse a competitor's visibility footprint against mine.\n\nMY BUSINESS: [NAME], [URL], [WHAT WE DO]\nCOMPETITOR: [NAME], [URL]\n\nAnalyse:\n1. Based on their website, what do they communicate more clearly than I do?\n2. What information do they provide that I do not?\n3. What services or use cases do they cover in detail that I only mention in passing?\n4. What kinds of third-party presence do they appear to have?\n5. Where are they genuinely stronger, and where are they just better explained?\n\nThat last question matters most. I want to know the difference between a real capability gap and a communication gap.\n\nThen: what could I legitimately do to close the communication gaps? Do not suggest copying their content or misrepresenting my capabilities."
+ },
+ {
+  "id": 141,
+  "prompt": "JOB: Find money I can get back on things I've already bought. Watch for price drops and tell me when I can claim one. Never send anything yourself.\n\nREAD: Receipts and order confirmations in my email from the last 30 days. Skip groceries, subscriptions and anything under $[MINIMUM, E.G. 25].\n\nSCHEDULE: Every morning at 8:00am [YOUR TIME ZONE], until [END DATE, E.G. JANUARY 31]. Repeat the schedule back to me before you start.\n\nFOR EACH PURCHASE:\n1. Find the item on the store's website and note today's price.\n2. Find the store's price-adjustment or price-match policy and its return window.\n3. Work out how many days I have left to claim.\n\nRULES:\n- Only message me when an item is cheaper than I paid AND I'm still inside the window.\n- Compare the same item, size and color. If you're not sure it's the same, say so.\n- Draft the request (email, form text or chat message), but never send, submit or start a return.\n- Never guess a price or a policy. If you can't find it, say \"not found\".\n\nSTOP IF: a store asks you to sign in. Tell me which one and skip it.\n\nOUTPUT, only when there's money to claim:\n- Item, store, what I paid, today's price and the difference\n- The policy in one line, and the last day to claim\n- The drafted request, ready for me to send\n\nStart by listing the purchases you found and what I paid, so I can remove any I don't want watched."
  }
 ];
   const workflows = [
+ {
+  "id": 51,
+  "title": "Hand your follow-ups, price checks and launches to a ChatGPT Dot",
+  "type": "Agent",
+  "tools": "ChatGPT Dots",
+  "category": "operations",
+  "icon": "🔵",
+  "tags": [
+   "ChatGPT",
+   "Dots",
+   "Gmail",
+   "Slack",
+   "Canva",
+   "Shopify",
+   "Stripe",
+   "scheduled"
+  ],
+  "job": "Checking tabs and chasing follow-ups by hand",
+  "problem": "The price checks, the hour of tab-checking before work and the follow-ups you keep in your head all wait on you, every day.",
+  "replaces": "Price-tracking and page-watch tools, the hour of tab-checking before work, and the follow-up list you keep in your head",
+  "setup": "30 minutes",
+  "need": "ChatGPT Plus or higher (Dots), plus the apps each job uses: your email, Google Calendar, Google Drive, Slack, Canva, Shopify or Stripe",
+  "worksFor": "Stores, service businesses, freelancers, and home life for jobs 1, 5 and 6",
+  "whatsNew": "Since 2 December, ChatGPT Plus includes a Dot: an assistant with its own computer and browser that keeps working after you close the chat. You name it, message it like a person in ChatGPT or Slack, or call it. It watches your apps and the web, works across several apps in one job, and comes back to you when something needs a decision.",
+  "flow": "Lock down your account → set your Dot's Custom Rules once → paste one of six ready-made jobs → it works on a schedule and hands back drafts → give it more, slowly",
+  "flowNote": "About 30 minutes for the full setup, then a week on drafts. Left vague, a Dot messages you about nothing or acts before you're ready, so every job already has the apps, a schedule with a time zone and end date, the rules for what it does alone and what it hands back, and when to stay quiet. Not running a business? Jobs 1, 5 and 6 work at home as they are.",
+  "stepCount": 8,
+  "limitCount": 8,
+  "prompts": [
+   {
+    "id": 142,
+    "name": "The Dot Job Brief"
+   },
+   {
+    "id": 143,
+    "name": "Money Back, Claimed"
+   },
+   {
+    "id": 144,
+    "name": "The Launch Run"
+   },
+   {
+    "id": 145,
+    "name": "Monday Numbers"
+   },
+   {
+    "id": 146,
+    "name": "The Unbilled Work Catcher"
+   },
+   {
+    "id": 147,
+    "name": "The Price and Stock Watch"
+   },
+   {
+    "id": 148,
+    "name": "The Morning Brief"
+   }
+  ]
+ },
+ {
+  "id": 50,
+  "title": "Get money back on things you've already bought",
+  "type": "Agent",
+  "tools": "ChatGPT Dots · Email",
+  "category": "money",
+  "icon": "💸",
+  "tags": [
+   "ChatGPT",
+   "Dots",
+   "Gmail",
+   "Outlook",
+   "price drops",
+   "refunds"
+  ],
+  "problem": "Prices keep dropping after you buy, especially in December. Many stores will refund the difference if you ask inside their window, but almost nobody checks.",
+  "replaces": "Price-tracking apps, and checking old receipts against store prices by hand",
+  "setup": "10 minutes",
+  "need": "ChatGPT Plus or higher (Dots), plus your email (Gmail, Outlook or iCloud)",
+  "worksFor": "Business purchases like supplies, equipment, stock and software, and personal ones",
+  "whatsNew": "Since 2 December, ChatGPT Plus includes a Dot: an assistant with its own computer that keeps working after you close the chat. This workflow gives your Dot one job: watch what you've bought and tell you when you can still claim the difference.",
+  "flow": "Your Dot reads your receipts → checks each item's price every morning → finds the store's price-match rules → drafts the claim for you to send",
+  "flowNote": "10 minutes to set up, then it runs every morning on its own. It never sends, submits or starts a return. Works on ChatGPT Plus, Pro and Business: create the Dot on a computer, then message it from your phone.",
+  "steps": [
+   [
+    "Turn on two-factor sign-in for ChatGPT.",
+    "Your Dot can reach everything your account connects to."
+   ],
+   [
+    "Create your Dot.",
+    "On a computer, go to chatgpt.com/dots or open Dots in the ChatGPT desktop app. Give it a name and pick its look."
+   ],
+   [
+    "Connect your email only.",
+    "Gmail, Outlook or iCloud. Nothing else for this job."
+   ],
+   [
+    "Paste The Money-Back Watch.",
+    "Fill in your minimum amount, your time zone and an end date. A minimum of $25 or more stops it messaging you about small change, and a month covers most price-match windows, which usually run 14 to 30 days."
+   ],
+   [
+    "Check the purchase list.",
+    "The Dot lists what it found first. Remove anything you don't want watched."
+   ],
+   [
+    "Check the schedule.",
+    "It repeats the schedule back to you. Make sure the time, time zone and end date are right."
+   ],
+   [
+    "Claim when it messages you.",
+    "Check the policy it quotes, because policies vary by store and change, then send the drafted request yourself."
+   ],
+   [
+    "Want the full setup?",
+    "The Pro workflow, Hand your follow-ups, price checks and launches to a ChatGPT Dot, has six jobs ready to paste, including the claim-it-for-you version of this one, plus the setup that stops your Dot sending or buying without you."
+   ]
+  ],
+  "limits": [
+   [
+    "Not every store matches",
+    "Some stores don't price-match at all, and some only match their own price, not competitors'."
+   ],
+   [
+    "Some pages block it",
+    "Some store pages block automated browsers. The Dot will tell you which ones it couldn't check."
+   ],
+   [
+    "Daily limit on Plus",
+    "Plus has a daily limit on how much work a Dot can do. A once-a-day check stays well inside it."
+   ]
+  ],
+  "prompts": [
+   {
+    "id": 141,
+    "name": "The Money-Back Watch",
+    "note": "Watches your receipts for price drops and drafts the claim"
+   }
+  ],
+  "job": "Missing refunds when prices drop after you buy",
+  "free": true
+ },
  {
   "id": 49,
   "title": "Turn your repeat work into apps on your desktop",
