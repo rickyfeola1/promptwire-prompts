@@ -1553,6 +1553,7 @@
           <span class="wf-left">${isNew(w) ? '<span class="wf-tag-new">New</span>' : ''}</span>
           ${opt.locked ? `<span class="wf-lock">${LOCK}Pro</span>` : ''}
         </div>` : ''}
+        <div class="pb-card-icon">${w.icon || ''}</div>
         <h3 class="pb-card-title">${sEsc(w.title)}</h3>
         <p class="wf-replaces"><b>Replaces:</b> ${sEsc(r)}</p>
         ${opt.note ? `<p class="wf-new">${sEsc(opt.note)}</p>` : ''}
