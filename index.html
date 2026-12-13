@@ -1379,6 +1379,10 @@
   .wf-card .wf-meta span:first-child { color: var(--gray-600, #4b5563); }
   @media (max-width: 600px) { .wf-tool { height: 28px; font-size: 12.5px; } }
 
+  /* v8: the four-box key is back, overlapping the hero's bottom edge */
+  .pw-lib-hero { padding-bottom: 112px !important; }
+  @media (max-width: 600px) { .pw-lib-hero { padding-bottom: 96px !important; } }
+
   /* v6: quieter cards, three-line banner, blurred rest of the Pro library */
   .wf-card .wf-uses { color: var(--gray-500, #6b7280) !important; font-weight: 500 !important; }
   .pf-banner .pf-banner-top { margin-bottom: 24px; }
@@ -1405,8 +1409,20 @@
   <div class="pw-lib-grid"></div>
   <div class="pw-lib-inner">
     <h1 class="pw-lib-title">Workflow <span>Library</span><em>.</em></h1>
-    <p class="pw-lib-sub">Workflows that take over a paid app or a job you do by hand. A few are free to run. The rest open with Pro.</p>
-    <p class="pw-lib-key-line">Each workflow shows what it replaces, how it works, every setup step and the prompts to paste.</p>
+    <p class="pw-lib-sub">Starter workflows to copy and run. Newest at the top.</p>
+  </div>
+</div>
+
+<!-- Key: what every workflow includes. Sits across the hero's bottom edge. -->
+<div class="pw-lib-key-wrap">
+  <div class="pw-lib-key">
+    <div class="pw-key-head">In every workflow</div>
+    <div class="pw-key-items">
+      <div class="pw-key-item replaces"><b>Replaces</b><span>The app or job it takes over</span></div>
+      <div class="pw-key-item"><b>How it works</b><span>The whole flow in one line</span></div>
+      <div class="pw-key-item"><b>Setup</b><span>Every step, in order</span></div>
+      <div class="pw-key-item"><b>Prompts</b><span>Ready to copy and paste</span></div>
+    </div>
   </div>
 </div>
 
