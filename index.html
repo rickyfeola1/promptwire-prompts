@@ -11,7 +11,7 @@
 
   VERIFY BEFORE PUBLISHING: search for data-check (price and trial terms).
 -->
-<!-- Prompt Library Page - Full Rewrite -->
+<!-- Prompt Library Page - Full Rewrite. v4 (Dec 2026): tool marks in place of emoji, New tag, calmer hover, plain labels. v3: original look kept; newest Pro workflow up top, one Pro ask, short locked popup, one-line key. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link
   href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,600&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
@@ -1310,6 +1310,94 @@
   .pw-lib-hero, .prompt-bank-section { position: relative; z-index: 1; }
   .pw-lib-key-wrap { position: relative; z-index: 3; }
 
+
+  /* ═══════════ v3 (Dec 2026): copy and upsell changes, original look kept ═══════════ */
+  /* One line in place of the four-box key. The paper section no longer tucks
+     under the hero, so the hero text can never be cut off. */
+  .prompt-bank-section { margin-top: 0 !important; padding-top: 0 !important; }
+  .pw-lib-hero { padding-bottom: 72px !important; }
+  .pw-lib-key-line { margin: 16px 0 0; font-size: 16px; line-height: 1.55; color: rgba(255,255,255,.78); max-width: 640px; }
+  .wf-new { margin: 10px 0 0; font-size: 14.5px; line-height: 1.5; color: var(--gray-700, #374151); }
+  @media (max-width: 600px) {
+    .pw-lib-hero { padding-bottom: 48px !important; }
+    .pw-lib-key-line { font-size: 15px; }
+  }
+
+  .pf-banner .pf-banner-top { margin-bottom: 0; }
+  .pf-see {
+    display: block; margin: 14px auto 0; padding: 4px; background: none; border: 0; cursor: pointer;
+    font: 600 14px 'DM Sans', sans-serif; color: #0C6BAF; text-decoration: underline; text-underline-offset: 3px;
+  }
+
+  /* ═══════════ v4 (Dec 2026): tool marks, calmer motion, plain labels ═══════════ */
+  /* Paper grid stays behind the header only */
+  body::before { display: none !important; }
+
+  /* Hover: the border turns blue. Nothing lifts, slides or casts a shadow. */
+  .pb-prompt-card, .pb-prompt-card:hover { transform: none !important; box-shadow: none !important; }
+  .pb-prompt-card { transition: border-color .15s ease !important; }
+  .pb-prompt-card:hover, .pb-prompt-card:focus-visible { border-color: #1292eb !important; }
+  .pb-prompt-card::before { display: none !important; }
+  .pb-prompt-card:hover .pb-foot-r .arw { transform: none !important; }
+  .pb-tag-btn:hover, .pf-btn:hover, .pf-more button:hover, .pb-unlock:hover { transform: none !important; box-shadow: none !important; }
+  .pb-tag-btn:hover { border-color: #1292eb !important; }
+  .pf-btn:hover { background: #0d7fd4 !important; border-color: #0d7fd4 !important; }
+  .pf-more button:hover { background: #1c2430 !important; color: #fff !important; }
+
+  /* Labels in normal sentence case, not code-style capitals */
+  .wf-type, .wf-lock, .pf-kick, .pf-badge, .pb-card-category, .pb-modal-category, .pb-modal-section-title,
+  .pb-info-item-label, .pf-price-lab, .pf-also, .pb-pro-lock, .pb-card-replaces b, .pb-tag-btn, .pw-lib-kicker, .pw-key-head {
+    font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+    text-transform: none !important; letter-spacing: 0 !important;
+  }
+  .wf-type, .wf-lock, .pf-badge, .pb-pro-lock { font-size: 13px !important; font-weight: 600 !important; }
+  .pf-kick { font-size: 14px !important; font-weight: 600 !important; }
+  .pb-tag-btn { font-size: 14px !important; font-weight: 600 !important; }
+  .pb-modal-section-title { font-size: 15px !important; font-weight: 700 !important; }
+  .pb-info-item-label { font-size: 13px !important; font-weight: 600 !important; }
+
+  /* Tool marks: the apps each workflow uses, in place of the emoji square */
+  .wf-left { display: inline-flex; align-items: center; gap: 8px; }
+  .wf-tag-new {
+    display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px;
+    background: #e8f4fd; color: #0C6BAF; font: 700 12px/1.3 'DM Sans', sans-serif;
+  }
+  .wf-tools { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
+  .wf-tool {
+    display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 11px 0 5px;
+    border: 1.5px solid #e5e7eb; border-radius: 999px; background: #fff;
+    font: 600 13px/1 'DM Sans', sans-serif; color: #1c2430; white-space: nowrap;
+  }
+  .wf-tool i {
+    width: 20px; height: 20px; border-radius: 6px; flex: none; display: inline-grid; place-items: center;
+    font: 700 11.5px/1 'DM Sans', sans-serif; font-style: normal; color: #fff;
+  }
+  .wf-tool i svg { width: 13px; height: 13px; }
+  .wf-tool i.logo { background: none !important; }
+  .wf-tool i.logo img { width: 20px; height: 20px; object-fit: contain; display: block; }
+  .wf-card.locked .wf-tools { opacity: .8; }
+  .wf-card .wf-meta span:first-child { color: var(--gray-600, #4b5563); }
+  @media (max-width: 600px) { .wf-tool { height: 28px; font-size: 12.5px; } }
+
+  /* v6: quieter cards, three-line banner, blurred rest of the Pro library */
+  .wf-card .wf-uses { color: var(--gray-500, #6b7280) !important; font-weight: 500 !important; }
+  .pf-banner .pf-banner-top { margin-bottom: 24px; }
+  .pf-banner ul.pf-banner-list { grid-template-columns: repeat(3, 1fr); }
+  @media (max-width: 900px) {
+    .pf-banner ul.pf-banner-list { grid-template-columns: 1fr; }
+    .pf-banner ul.pf-banner-list li, .pf-banner ul.pf-banner-list li + li { padding: 14px 0 0; border-left: 0; }
+  }
+  .pf-fade { position: relative; margin-top: 22px; }
+  .pf-fade-grid {
+    filter: blur(5px); pointer-events: none; user-select: none; max-height: 440px; overflow: hidden;
+    -webkit-mask-image: linear-gradient(#000 25%, transparent 95%); mask-image: linear-gradient(#000 25%, transparent 95%);
+  }
+  .pf-fade-cta {
+    position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; gap: 10px; padding: 24px;
+  }
+  .pf-fade-cta h3 { font-family: var(--display); font-size: clamp(24px, 3vw, 32px); font-weight: 700; letter-spacing: -.02em; line-height: 1.1; color: #1c2430; }
+  .pf-fade-cta p { font-size: 15.5px; color: var(--gray-600, #4b5563); margin: 0 0 8px; max-width: 420px; }
 </style>
 
 <!-- Hero -->
@@ -1317,22 +1405,11 @@
   <div class="pw-lib-grid"></div>
   <div class="pw-lib-inner">
     <h1 class="pw-lib-title">Workflow <span>Library</span><em>.</em></h1>
-    <p class="pw-lib-sub">Starter workflows to copy and run. Newest at the top.</p>
+    <p class="pw-lib-sub">Workflows that take over a paid app or a job you do by hand. A few are free to run. The rest open with Pro.</p>
+    <p class="pw-lib-key-line">Each workflow shows what it replaces, how it works, every setup step and the prompts to paste.</p>
   </div>
 </div>
 
-<!-- Key: what every workflow includes. Sits across the hero's bottom edge. -->
-<div class="pw-lib-key-wrap">
-  <div class="pw-lib-key">
-    <div class="pw-key-head">In every workflow</div>
-    <div class="pw-key-items">
-      <div class="pw-key-item replaces"><b>Replaces</b><span>The app or job it takes over</span></div>
-      <div class="pw-key-item"><b>How it works</b><span>The whole flow in one line</span></div>
-      <div class="pw-key-item"><b>Setup</b><span>Every step, in order</span></div>
-      <div class="pw-key-item"><b>Prompts</b><span>Ready to copy and paste</span></div>
-    </div>
-  </div>
-</div>
 
 <div class="prompt-bank-section" id="promptBankSection">
   <div class="pb-container" id="pfContainer">
@@ -1351,8 +1428,8 @@
     <div class="pf-section" id="pfFreeSection">
       <div class="pf-head">
         <span class="pf-kick">Free</span>
-        <h2 class="pf-title">Starter Workflows</h2>
-        <p class="pf-note">Open one, follow the setup, and copy the prompts into Claude or ChatGPT.</p>
+        <h2 class="pf-title">Start with these</h2>
+        <p class="pf-note">Free to run. Open one, follow the steps and paste the prompts into Claude or ChatGPT.</p>
       </div>
       <div class="pb-prompt-grid" id="pfFreeGrid"></div>
     </div>
@@ -1361,20 +1438,32 @@
       <div class="pf-banner-top">
         <h3>Every workflow, <span>unlocked.</span></h3>
         <div class="pf-banner-cta">
-          <button class="pf-btn" type="button" onclick="showUpgrade()">Unlock the full library</button>
-          <small data-check="price">Free for 7 days, then $17.99 a month. Cancel anytime.</small>
+          <a class="pf-btn" href="https://www.promptwireai.com/upgrade?offer_id=053e320d-8698-4148-bf12-bdd8e740ebb3" target="_top">Try Pro free for 7 days</a>
+          <small data-check="price">Then $17.99 a month. Cancel anytime.</small>
         </div>
       </div>
-      <ul class="pf-benefits" id="pfBannerBenefits"></ul>
+      <ul class="pf-benefits pf-banner-list">
+        <li><span><b>A new workflow every Thursday</b>With every step and the prompts to paste.</span></li>
+        <li><span><b>Every workflow in the library</b>Every setup and prompt, unlocked.</span></li>
+        <li><span><b>Every resource kit</b>Toolkits, guides and templates, added regularly.</span></li>
+      </ul>
     </div>
 
     <div class="pf-section" id="pfProSection">
       <div class="pf-head">
         <span class="pf-kick">Pro</span>
         <h2 class="pf-title">The full library</h2>
-        <p class="pf-note">Open any of these to see what it replaces and how it works. The setup and prompts unlock with Pro.</p>
+        <p class="pf-note">Tap any workflow to see what it replaces and how it works. The steps and prompts open with Pro.</p>
       </div>
       <div class="pb-prompt-grid" id="pfProGrid"></div>
+      <div class="pf-fade" id="pfFade" style="display:none">
+        <div class="pb-prompt-grid pf-fade-grid" id="pfFadeGrid" aria-hidden="true" inert></div>
+        <div class="pf-fade-cta">
+          <h3>Unlock the full workflow library</h3>
+          <p>Every workflow, with the full setup and the prompts to paste.</p>
+          <a class="pf-btn" href="https://www.promptwireai.com/upgrade?offer_id=053e320d-8698-4148-bf12-bdd8e740ebb3" target="_top">Try Pro free for 7 days</a>
+        </div>
+      </div>
     </div>
 
     <div class="pb-no-results" id="pbNoResults" style="display:none;">
@@ -1392,7 +1481,7 @@
 <script>
 (function () {
   const CONFIG = { UPGRADE_URL: 'https://www.promptwireai.com/upgrade?offer_id=053e320d-8698-4148-bf12-bdd8e740ebb3' };
-  const PRO_PREVIEW = 9; // newest Pro workflows shown before "Show all"
+  const PRO_PREVIEW = 20; // newest Pro workflows shown before the blurred rest
 
   // Free workflows carry everything. Pro workflows carry the front of the card,
   // How it works and What's new only: no steps text and no prompt text ship to this page.
@@ -1407,10 +1496,51 @@
     ['Local AI', 'Local AI', '<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M2 21h20M9 17v4M15 17v4"/>'],
     ['Prompt', 'Prompts', '<path d="m4 17 6-5-6-5M12 19h8"/>']
   ];
-  const AREAS = { sales: 'Sales', marketing: 'Marketing', content: 'Content', money: 'Money', apps: 'Apps & tools', design: 'Design', operations: 'Operations' };
+  const AREAS = { sales: 'Find customers', marketing: 'Marketing', content: 'Content', money: 'Money and bills', apps: 'Build your own apps', design: 'Design', operations: 'Admin and repeat work' };
   const typeIcon = t => { const x = TYPES.find(r => r[0] === t); return `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${x ? x[2] : ''}</svg>`; };
   const sEsc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const LOCK = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+
+
+  // Tool marks. Each app shows as a small tile in its brand colour with its first letter.
+  // To show the real logo, upload the logo image to beehiiv and put its address in logo, like
+  // 'Claude': { color: '#D97757', logo: 'https://media.beehiiv.com/...' }. Every card using that app updates.
+  const MAIL_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>';
+  const WEB_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3c-2.5 2.6-3.8 5.6-3.8 9s1.3 6.4 3.8 9"/></svg>';
+  const TOOL_MARKS = {
+    'Claude': { color: '#D97757' }, 'Claude Code': { color: '#D97757' }, 'Claude Cowork': { color: '#D97757' },
+    'Claude Design': { color: '#D97757' }, 'Claude Dispatch': { color: '#D97757' }, 'Claude in Chrome': { color: '#D97757' },
+    'ChatGPT': { color: '#0d0d0d' }, 'ChatGPT Dots': { color: '#0d0d0d' }, 'ChatGPT Astra': { color: '#0d0d0d' },
+    'Gemini': { color: '#4285F4' }, 'Google Vids': { color: '#4285F4', letter: 'V' }, 'Google Opal': { color: '#4285F4', letter: 'O' },
+    'Search Console': { color: '#4285F4', letter: 'S' }, 'Gmail': { color: '#EA4335' },
+    'Canva': { color: '#00C4CC' }, 'Shopify': { color: '#5E8E3E' }, 'QuickBooks': { color: '#2CA01C' },
+    'Perplexity': { color: '#20808D' }, 'Comet': { color: '#20808D' }, 'Apify': { color: '#F86606' },
+    'Blender': { color: '#E87D0D' }, 'Meta Ads': { color: '#0866FF', letter: 'M' }, 'Meta Muse': { color: '#0866FF', letter: 'M' },
+    'LM Studio': { color: '#4F46E5', letter: 'L' }, 'GPT4All': { color: '#1c2430' },
+    'Vibecode': { color: '#1c2430' }, 'Rork': { color: '#1c2430' },
+    'Email': { color: '#1c2430', svg: MAIL_SVG }, 'Browser agent': { color: '#1c2430', svg: WEB_SVG }
+  };
+  function toolChips(tools) {
+    return String(tools || '').split(/\s*·\s*/).filter(Boolean).map(t => {
+      const m = TOOL_MARKS[t] || { color: '#1c2430' };
+      const mark = m.logo
+        ? `<i class="logo"><img src="${sEsc(m.logo)}" alt="" loading="lazy"></i>`
+        : `<i style="background:${m.color}">${m.svg || sEsc((m.letter || t).charAt(0))}</i>`;
+      return `<span class="wf-tool">${mark}${sEsc(t)}</span>`;
+    }).join('');
+  }
+
+  // The two main apps, as plain text
+  function toolText(tools) {
+    return String(tools || '').split(/\s*·\s*/).filter(Boolean).slice(0, 2).map(sEsc).join(', ');
+  }
+
+  // New: a workflow whose "added" date is in the last 14 days
+  function isNew(w) {
+    if (!w.added) return false;
+    const days = (Date.now() - new Date(w.added + 'T00:00:00').getTime()) / 864e5;
+    return days >= 0 && days < 14;
+  }
 
   function cardHTML(w, opt) {
     opt = opt || {};
@@ -1419,14 +1549,14 @@
     const keepCase = /^[A-Z]{2}/.test(r) || first.length === 1 || ['LinkedIn', 'Canva', 'Shopify', 'Google', 'Claude', 'ChatGPT'].includes(first);
     return `
       <div class="pb-prompt-card wf-card${opt.locked ? ' locked' : ''}" tabindex="0" role="button" data-id="${w.id}">
-        <div class="wf-top">
-          <span class="wf-type">${sEsc(w.type)}</span>
+        ${(isNew(w) || opt.locked) ? `<div class="wf-top">
+          <span class="wf-left">${isNew(w) ? '<span class="wf-tag-new">New</span>' : ''}</span>
           ${opt.locked ? `<span class="wf-lock">${LOCK}Pro</span>` : ''}
-        </div>
-        <div class="pb-card-icon">${w.icon || ''}</div>
+        </div>` : ''}
         <h3 class="pb-card-title">${sEsc(w.title)}</h3>
         <p class="wf-replaces"><b>Replaces:</b> ${sEsc(r)}</p>
-        <div class="wf-meta"><span>${sEsc(w.tools)}</span><span>${sEsc(w.setup)}</span></div>
+        ${opt.note ? `<p class="wf-new">${sEsc(opt.note)}</p>` : ''}
+        ${toolText(w.tools) ? `<div class="wf-meta"><span class="wf-uses">Uses ${toolText(w.tools)}</span></div>` : ''}
       </div>`;
   }
 
@@ -1437,7 +1567,7 @@
       <div class="pb-prompt-box${long ? ' foldable folded' : ''}">
         <div class="pb-prompt-box-header">
           <span class="pb-prompt-box-title"><strong>${sEsc(p.name)}</strong><small>${sEsc(p.note)}</small></span>
-          <button class="pb-copy-btn" type="button" data-i="${i}">${copyIcon}Copy Prompt</button>
+          <button class="pb-copy-btn" type="button" data-i="${i}">${copyIcon}Copy prompt</button>
         </div>
         <pre class="pb-prompt-content">${sEsc(text)}</pre>
         ${long ? '<button class="pb-fold" type="button">Show full prompt</button>' : ''}
@@ -1519,6 +1649,7 @@
   const workflows = [
  {
   "id": 51,
+  "added": "2026-12-10",
   "title": "Hand your follow-ups, price checks and launches to a ChatGPT Dot",
   "type": "Agent",
   "tools": "ChatGPT Dots",
@@ -1578,6 +1709,7 @@
  },
  {
   "id": 50,
+  "added": "2026-12-10",
   "title": "Get money back on things you've already bought",
   "type": "Agent",
   "tools": "ChatGPT Dots · Email",
@@ -1659,6 +1791,7 @@
  },
  {
   "id": 49,
+  "added": "2026-12-03",
   "title": "Turn your repeat work into apps on your desktop",
   "type": "Prompt",
   "tools": "Claude · ChatGPT",
@@ -1700,6 +1833,7 @@
  },
  {
   "id": 48,
+  "added": "2026-11-26",
   "title": "Run your Monday admin with Gemini's AI agent",
   "type": "Agent",
   "tools": "Gemini · ChatGPT · Claude",
@@ -1749,6 +1883,7 @@
  },
  {
   "id": 47,
+  "added": "2026-11-19",
   "title": "Send an AI agent to shop your business like a real customer",
   "type": "Agent",
   "tools": "Comet · ChatGPT · Claude in Chrome",
@@ -1789,6 +1924,7 @@
  },
  {
   "id": 46,
+  "added": "2026-11-12",
   "title": "Turn photos you already have into a 15‑second video ad",
   "type": "Prompt",
   "tools": "Google Vids",
@@ -1842,6 +1978,7 @@
  },
  {
   "id": 45,
+  "added": "2026-11-05",
   "title": "Find and score local clients on Google Maps with Claude",
   "type": "Connector",
   "tools": "Claude · Apify",
@@ -1886,6 +2023,7 @@
  },
  {
   "id": 44,
+  "added": "2026-10-29",
   "title": "Draft a reply to every new enquiry automatically",
   "type": "Trigger",
   "tools": "ChatGPT · Gmail",
@@ -2565,7 +2703,7 @@
  },
  {
   "id": 25,
-  "title": "Get an analyst's read of your business numbers on demand",
+  "title": "Get your margins, money leaks and a forecast from any figures you paste",
   "type": "Skill",
   "tools": "Claude",
   "category": "money",
@@ -2801,7 +2939,7 @@
   "replaces": "Subscription trackers like Rocket Money",
   "setup": "10 minutes",
   "need": "Claude or ChatGPT",
-  "worksFor": "Anyone paying for several software tools",
+  "worksFor": "Anyone paying for apps and subscriptions, at work or at home",
   "flow": "List your subscriptions and costs → each one rated on how easy it is to rebuild → a ranked list of easy wins and what to leave alone",
   "steps": [
    [
@@ -2829,7 +2967,7 @@
  },
  {
   "id": 17,
-  "title": "Build a simple business tool yourself, and fix it when it breaks",
+  "title": "Build a simple tool yourself, and fix it when it breaks",
   "type": "App build",
   "tools": "Claude",
   "category": "apps",
@@ -2935,7 +3073,7 @@
  },
  {
   "id": 14,
-  "title": "Work out where AI agents should start in your business",
+  "title": "Work out which jobs to hand to AI first, and in what order",
   "type": "Prompt",
   "tools": "Claude · ChatGPT",
   "category": "operations",
@@ -2971,7 +3109,7 @@
  },
  {
   "id": 13,
-  "title": "Set up three Claude sub-agents for research, editing and analysis",
+  "title": "Hand your research, editing and number-crunching to three Claude helpers",
   "type": "Agent",
   "tools": "Claude Code",
   "category": "operations",
@@ -3006,7 +3144,7 @@
  },
  {
   "id": 12,
-  "title": "Track competitors with a Custom GPT analyst",
+  "title": "Spot competitor moves early and know what to do about them",
   "type": "Custom GPT",
   "tools": "ChatGPT",
   "category": "marketing",
@@ -3062,7 +3200,7 @@
  },
  {
   "id": 10,
-  "title": "Build a Custom GPT that writes everything in your brand voice",
+  "title": "Get every post, email and page written in your brand voice",
   "type": "Custom GPT",
   "tools": "ChatGPT",
   "category": "content",
@@ -3305,7 +3443,7 @@
  },
  {
   "id": 4,
-  "title": "Set up Claude Cowork to run recurring tasks while you are away",
+  "title": "Get your weekly admin done on a schedule while you're away",
   "type": "Agent",
   "tools": "Claude Cowork",
   "category": "operations",
@@ -3475,8 +3613,10 @@
     const free = list.filter(w => w.free).sort(byNewest);
     const proAll = list.filter(w => !w.free).sort(byNewest);
     const browsing = currentType === 'all' && currentArea === 'all' && !searchQuery;
-    const limited = false; // every Pro workflow shows from the start
+    const limited = browsing && proAll.length > PRO_PREVIEW; // search and filters always show every match
     const pro = limited ? proAll.slice(0, PRO_PREVIEW) : proAll;
+    document.getElementById('pfFadeGrid').innerHTML = limited ? proAll.slice(PRO_PREVIEW, PRO_PREVIEW + 6).map(card).join('') : '';
+    document.getElementById('pfFade').style.display = limited ? '' : 'none';
 
     document.getElementById('pfFreeGrid').innerHTML = free.map(card).join('');
     document.getElementById('pfProGrid').innerHTML = pro.map(card).join('');
@@ -3491,23 +3631,19 @@
     return `<div class="pb-modal-section"><h3 class="pb-modal-section-title">${icon}${title}</h3>${inner}</div>`;
   }
 
-  // What Pro gets you. Shown in the banner, every locked popup and the unlock popup.
+  // What Pro gets you. Shown in the upgrade popup only.
   const BENEFITS = [
-    ['Replace a new job every week', 'One paid app or manual job replaced or improved with AI every Thursday, and added to this library.'],
-    ['Walkthroughs that work first time', 'Simple steps and the exact prompts for every workflow here.'],
-    ['Hear about new AI first', 'What just became possible, and how to use it, before most people know.'],
-    ['New kits and resources', 'Added to the resource library regularly.']
+    ['New AI, heard here first', 'What just became possible and how to use it, before most people hear about it.'],
+    ['A new workflow every Thursday', 'One paid app or job you do by hand, replaced or improved with AI, and added to this library.'],
+    ['Setup that works the first time', 'Every step in order and the exact prompts, for every workflow here.'],
+    ['The resource library', 'Kits, guides and cheatsheets for the bigger builds, added regularly.']
   ];
   const benefitsHTML = () => BENEFITS.map(b => `<li><span><b>${b[0]}</b>${b[1]}</span></li>`).join('');
 
   function priceBlock(btnText) {
     return `
-      <div class="pf-price">
-        <div><div class="pf-price-lab">7 day free trial</div><div class="pf-price-amt">$0 <span>for 7 days</span></div></div>
-        <div class="pf-price-note" data-check="price">Then $17.99 a month. Cancel anytime from your account settings.</div>
-      </div>
       <a class="pf-btn" href="${CONFIG.UPGRADE_URL}" target="_top">${btnText}</a>
-      <p class="pf-foot" data-check="trial-terms">No charge today. Cancel before day 7 and you pay nothing.</p>`;
+      <p class="pf-foot" data-check="price">$0 today, then $17.99 a month. Cancel anytime in your account.</p>`;
   }
 
   function openWorkflow(id) {
@@ -3523,29 +3659,27 @@
       </div>`;
 
     let body =
-      section(I.info, 'Quick Info', quick) +
-      (w.whatsNew ? section(I.spark, 'What\'s New', `<p class="pb-modal-text">${esc(w.whatsNew)}</p>`) : '') +
-      section(I.flow, 'How It Works', `<div class="pb-flow"><strong>${esc(w.flow)}</strong>${w.flowNote ? `<span>${esc(w.flowNote)}</span>` : ''}</div>`);
+      section(I.info, 'Quick info', quick) +
+      (w.whatsNew ? section(I.spark, 'What\'s new', `<p class="pb-modal-text">${esc(w.whatsNew)}</p>`) : '') +
+      section(I.flow, 'How it works', `<div class="pb-flow"><strong>${esc(w.flow)}</strong>${w.flowNote ? `<span>${esc(w.flowNote)}</span>` : ''}</div>`);
 
     let after = '';
     if (w.free) {
       body +=
-        section(I.list, 'Set It Up', `<ol class="pb-steps">${w.steps.map(s => `<li><span><b>${esc(s[0])}</b> ${esc(s[1])}</span></li>`).join('')}</ol>`) +
-        section(I.text, w.prompts.length > 1 ? `The Prompts (${w.prompts.length})` : 'The Prompt', w.prompts.map((p, i) => promptBoxHTML(p, i, promptById[p.id].prompt, I.copy)).join('')) +
-        (w.limits ? section(I.warn, 'Limits &amp; Workarounds', `<div class="pb-limit-grid">${w.limits.map(l => `<div class="pb-info-item"><div class="pb-info-item-label">${esc(l[0])}</div><div class="pb-info-item-value">${esc(l[1])}</div></div>`).join('')}</div>`) : '');
+        section(I.list, 'Set it up', `<ol class="pb-steps">${w.steps.map(s => `<li><span><b>${esc(s[0])}</b> ${esc(s[1])}</span></li>`).join('')}</ol>`) +
+        section(I.text, w.prompts.length > 1 ? 'The prompts' : 'The prompt', w.prompts.map((p, i) => promptBoxHTML(p, i, promptById[p.id].prompt, I.copy)).join('')) +
+        (w.limits ? section(I.warn, 'Limits and workarounds', `<div class="pb-limit-grid">${w.limits.map(l => `<div class="pb-info-item"><div class="pb-info-item-label">${esc(l[0])}</div><div class="pb-info-item-value">${esc(l[1])}</div></div>`).join('')}</div>`) : '');
       after = `<div class="pf-modal-up"><p>That one's free. Pro opens every workflow, with a new one every Thursday.</p><button type="button" data-up="1">See what Pro adds</button></div>`;
     } else {
-      body += section(I.lock, 'Pro Workflow', `
+      body += section(I.lock, 'The rest is in Pro', `
         <div class="pf-locked">
-          <h4>The full workflow is in Pro</h4>
           <ul>
             <li>All ${w.stepCount} setup steps, written out in order</li>
             <li>${w.prompts.length === 1 ? 'The prompt' : w.prompts.length + ' prompts'}: ${w.prompts.map(p => esc(p.name)).join(', ')}</li>
             ${w.limitCount ? '<li>The limits you\'ll hit, and how to get around each one</li>' : ''}
           </ul>
-          <p class="pf-also">Pro also gets you</p>
-          <ul class="pf-benefits">${benefitsHTML()}</ul>
-          ${priceBlock('Start your free trial →')}
+          ${priceBlock('Try Pro free for 7 days')}
+          <button type="button" class="pf-see" data-up="1">See everything in Pro</button>
         </div>`);
     }
 
@@ -3572,14 +3706,13 @@
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
       </button>
       <div class="pb-modal-header">
-        <div class="pb-modal-title-row"><h2 class="pb-modal-title">Unlock every workflow</h2></div>
-        <p class="pb-modal-subtitle">Every workflow in this library, opened up, with the setup and the exact prompts.</p>
+        <div class="pb-modal-title-row"><h2 class="pb-modal-title">Everything in Pro</h2></div>
+        <p class="pb-modal-subtitle">Every workflow here with the full setup and prompts, plus the full Thursday issue and the resource library.</p>
       </div>
       <div class="pb-modal-body">
         <div class="pf-locked">
-          <h4>What Pro gets you</h4>
           <ul class="pf-benefits">${benefitsHTML()}</ul>
-          ${priceBlock('Start your free trial →')}
+          ${priceBlock('Try Pro free for 7 days')}
         </div>
       </div>`;
     openOverlay();
@@ -3598,7 +3731,7 @@
     }
     if (!ok) return;
     btn.innerHTML = I.tick + 'Copied!'; btn.classList.add('copied');
-    setTimeout(() => { btn.innerHTML = I.copy + 'Copy Prompt'; btn.classList.remove('copied'); }, 2000);
+    setTimeout(() => { btn.innerHTML = I.copy + 'Copy prompt'; btn.classList.remove('copied'); }, 2000);
   }
 
   // Opens the popup level with whatever was tapped (same fix as before for iPhone inside the Beehiiv embed)
@@ -3641,7 +3774,14 @@
   }
   window.addEventListener('resize', () => setTimeout(sendHeightToParent, 100));
 
-  document.getElementById('pfBannerBenefits').innerHTML = benefitsHTML();
+
+
+  // First sentence of a What's new note, for the newest-workflow card
+  function firstLine(t) {
+    const s = String(t || '').trim();
+    const m = s.match(/^[\s\S]*?[.!?](?=\s|$)/);
+    return m ? m[0] : s;
+  }
 
   // Events
   const openCard = el => { if (el) openWorkflow(Number(el.dataset.id)); };
