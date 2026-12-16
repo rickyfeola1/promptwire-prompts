@@ -1525,7 +1525,7 @@
   const WEB_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9M12 3c-2.5 2.6-3.8 5.6-3.8 9s1.3 6.4 3.8 9"/></svg>';
   const TOOL_MARKS = {
     'Claude': { color: '#D97757' }, 'Claude Code': { color: '#D97757' }, 'Claude Cowork': { color: '#D97757' },
-    'Claude Design': { color: '#D97757' }, 'Claude Dispatch': { color: '#D97757' }, 'Claude in Chrome': { color: '#D97757' },
+    'Claude Design': { color: '#D97757' }, 'Claude Dispatch': { color: '#D97757' }, 'Claude in Chrome': { color: '#D97757' }, 'Claude Duet': { color: '#D97757' },
     'ChatGPT': { color: '#0d0d0d' }, 'ChatGPT Dots': { color: '#0d0d0d' }, 'ChatGPT Astra': { color: '#0d0d0d' },
     'Gemini': { color: '#4285F4' }, 'Google Vids': { color: '#4285F4', letter: 'V' }, 'Google Opal': { color: '#4285F4', letter: 'O' },
     'Search Console': { color: '#4285F4', letter: 'S' }, 'Gmail': { color: '#EA4335' },
@@ -1664,6 +1664,61 @@
  }
 ];
   const workflows = [
+ {
+  "id": 52,
+  "added": "2026-12-17",
+  "title": "Let AI watch your inbox, website, reviews and store while you're away",
+  "type": "Agent",
+  "tools": "Claude Duet · ChatGPT Dots",
+  "category": "operations",
+  "icon": "🏖️",
+  "tags": [
+   "Claude Duet",
+   "ChatGPT Dots",
+   "Gmail",
+   "Slack",
+   "Shopify",
+   "reviews",
+   "holidays"
+  ],
+  "job": "Never fully switching off over a break",
+  "problem": "Most business owners never fully switch off over a break, because emails need answers, DMs come in, a form breaks, a review lands and customers ask where their order is.",
+  "replaces": "AI email apps like Fyxer ($37 a month on an annual plan, $49 month to month) and Superhuman's auto-drafts, website and uptime monitors, review alert tools, and paying someone to watch your inbox over a break",
+  "setup": "30 minutes",
+  "need": "Claude Duet (Claude Pro or higher) or ChatGPT Dots (ChatGPT Plus or higher), plus the apps each job needs: email, Google Drive, calendar, Slack or Teams, and Shopify for job 5",
+  "worksFor": "Stores, service businesses, freelancers, and anyone with a busy inbox for jobs 1, 2 and 6",
+  "whatsNew": "Claude Duet and ChatGPT Dots are AI assistants with their own computer and browser that keep working after you close the app. They check your connected apps and pages on a schedule and message you on your phone.",
+  "flow": "Lock down your account → set what it can do alone → paste two or three of six jobs → test them before you go → approve drafts once a day → read the back-to-work brief",
+  "flowNote": "About 30 minutes before you leave, then 5 minutes a day to approve drafts. Every job keeps its work as drafts, because Anthropic says Duet may not ask first on a task you've scheduled. Not running a business? Jobs 1, 2 and 6 work for anyone with a busy inbox or team chat, and job 3 works for any website.",
+  "stepCount": 8,
+  "limitCount": 8,
+  "prompts": [
+   {
+    "id": 149,
+    "name": "Replies in Your Voice"
+   },
+   {
+    "id": 150,
+    "name": "Messages Covered"
+   },
+   {
+    "id": 151,
+    "name": "Your Website on Call"
+   },
+   {
+    "id": 152,
+    "name": "Reviews and Mentions Watch"
+   },
+   {
+    "id": 153,
+    "name": "Store on Autopilot"
+   },
+   {
+    "id": 154,
+    "name": "The Back-to-Work Brief"
+   }
+  ]
+ },
  {
   "id": 51,
   "added": "2026-12-10",
